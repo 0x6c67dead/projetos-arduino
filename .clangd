@@ -1,0 +1,8 @@
+# Configuração do clangd para todos os projetos dentro de ~/arduino.
+# O clangd é baseado no clang e, por padrão, acha que o código é para o seu PC (x86_64).
+# Aqui dizemos que o alvo é o chip do Arduino Uno.
+CompileFlags:
+  Add:
+    - --target=avr               # arquitetura AVR (8 bits), não x86_64
+    - -mmcu=atmega328p           # o chip exato do Uno -> define __AVR_ATmega328P__ -> avr/io.h escolhe iom328p.h
+    - -DF_CPU=16000000UL         # clock de 16 MHz (usado por util/delay.h)

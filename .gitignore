@@ -1,0 +1,5 @@
+# artefatos de build (gerados pelo make)
+*.o
+*.elf
+*.hex
+*.lst
